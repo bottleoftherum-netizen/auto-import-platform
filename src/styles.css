@@ -23,7 +23,60 @@
 .rebuilt-section{max-width:1320px;padding-top:100px;padding-bottom:85px}.rebuilt-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:32px}.rebuilt-heading h2{margin-top:13px}.rebuilt-heading>p{max-width:370px;color:var(--muted);font-size:12px;line-height:1.8;margin:0 0 8px}.rebuilt-country-grid{gap:18px}.rebuilt-country{height:380px;min-height:380px;position:relative;overflow:hidden;border:0;border-radius:14px;background-size:cover;background-position:center;box-shadow:0 15px 40px #292b2d18;transition:transform .25s}.rebuilt-country:hover{transform:translateY(-5px)}.rebuilt-country:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,21,17,.91),rgba(12,21,17,.04) 70%)}.japan-photo{background-image:url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85')}.china-photo{background-image:url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=900&q=85')}.korea-photo{background-image:url('https://images.unsplash.com/photo-1538485399081-7c897b4e8f4b?auto=format&fit=crop&w=900&q=85')}.rebuilt-country .country-info{position:absolute;left:25px;right:25px;bottom:24px;color:#fff;align-items:flex-end}.rebuilt-country .country-info h3{font:600 31px Oswald;margin:8px 0 5px;color:#fff}.rebuilt-country .country-info p{color:#e4e5df;font-size:11px;max-width:245px;line-height:1.55}.country-kicker{font-size:8px;letter-spacing:.17em;color:#d8c29d}.rebuilt-country .country-arrow{background:#fff;color:var(--green);width:38px;height:38px;flex-shrink:0}
 .rebuilt-process{max-width:1320px;padding-top:60px;padding-bottom:100px;grid-template-columns:.75fr 1.25fr;gap:75px}.rebuilt-process .process-intro h2{font-size:clamp(40px,4vw,55px)}.rebuilt-steps{gap:25px 20px}.rebuilt-steps .step{border-top:1px solid var(--line);padding-top:18px}.rebuilt-steps .step>b{font:600 13px Oswald;color:var(--gold)}.rebuilt-steps .step h3{font:600 22px Oswald;margin:18px 0 8px}.rebuilt-steps .step p{font-size:11px;line-height:1.75;max-width:210px}
 .rebuilt-advantages{max-width:1320px;margin:0 auto 95px;border-radius:15px;padding:38px 42px;grid-template-columns:1.15fr repeat(4,1fr);gap:22px}.rebuilt-advantages .advantages-title h2{font-size:30px}.rebuilt-advantages .advantage-item{padding-left:22px;min-height:100px}.rebuilt-advantages .advantage-item strong{font-size:11px}.rebuilt-advantages .advantage-item small{font-size:9px;line-height:1.5}
-.rebuilt-request{max-width:1320px;margin:0 auto 95px;padding:0;overflow:hidden;grid-template-columns:.9fr 1.1fr;gap:0;background:#e8e6df;border-radius:16px}.rebuilt-request .request-copy{padding:48px 42px;display:flex;flex-direction:column;align-items:flex-start}.rebuilt-request .request-copy h2{font-size:clamp(35px,4vw,49px);line-height:1.08}.rebuilt-request .request-visual{margin-top:auto;width:100%;min-height:220px;border-radius:11px;padding:23px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(0deg,rgba(12,25,20,.8),rgba(12,25,20,.06)),url('https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1000&q=85') center/cover}.request-visual span{font-size:8px;letter-spacing:.2em;color:#e2d0aa}.request-visual b{font:600 25px/1.1 Oswald;margin-top:8px}.rebuilt-request .lead-form{margin:22px;background:#fff;padding:30px;border-radius:12px;gap:14px}.rebuilt-request .form-title{font-size:23px}
+.rebuilt-request{max-width:1320px;margin:0 auto 95px;padding:0;overflow:hidden;grid-template-columns:.9fr 1.1fr;gap:0;background:#e8e6df;border-radius:16px}.rebuilt-request .request-copy{padding:48px 42px;display:flex;flex-direction:column;align-items:flex-start}.rebuilt-request .request-copy h2{font-size:clamp(35px,4vw,49px);line-height:1.08}.rebuilt-request .request-visual{margin-top:auto;width:100%;min-height:220px;border-radius:11px;padding:23px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(0deg,rgba(12,25,20,.8),rgba(12,25,20,.06)),url('https://cdn.getyourguide.com/img/location/5a1d2f0b75786.jpeg/99.jpg') center/cover}.request-visual span{font-size:8px;letter-spacing:.2em;color:#e2d0aa}.request-visual b{font:600 25px/1.1 Oswald;margin-top:8px}.rebuilt-request .lead-form{margin:22px;background:#fff;padding:30px;border-radius:12px;gap:14px}.rebuilt-request .form-title{font-size:23px}
 footer{padding:36px clamp(24px,8vw,125px);gap:24px}footer .brand-mark{background:#ffffff18;color:#d8c29d}
 @media(max-width:1000px){.hero-rebuilt{min-height:590px}.rebuilt-advantages{margin-inline:20px;grid-template-columns:repeat(2,1fr)}.rebuilt-advantages .advantages-title{grid-column:1/-1}.rebuilt-advantages .advantage-item:nth-child(2n){border-left:1px solid #ffffff3b}.rebuilt-request{margin-inline:20px}.rebuilt-process{gap:40px}}
 @media(max-width:700px){.topbar{height:68px}.hero-rebuilt{min-height:650px;padding:65px 22px 110px;align-items:flex-start}.hero-backdrop{background-position:61% center;background-image:linear-gradient(90deg,rgba(13,27,22,.92),rgba(13,27,22,.68)),linear-gradient(0deg,rgba(10,20,16,.5),transparent 45%),url('https://www.ixbt.com/img/n1/news/2025/7/2/ixbtmedia____Toyota_Camry_________--ar_169_--v_7_afee075d-c605-4f72-8ea5-7044d95bfbaf_1%20%281%29_large.png')}.hero-copy-rebuilt h1{font-size:clamp(43px,11vw,59px)}.hero-copy-rebuilt .hero-lead{font-size:12px}.hero-copy-rebuilt .hero-buttons{align-items:flex-start;flex-direction:column;gap:16px}.hero-caption{left:22px;right:22px;bottom:25px;gap:9px;font-size:7px}.hero-caption i{display:none}.rebuilt-section{padding:62px 18px}.rebuilt-heading{display:block}.rebuilt-heading>p{margin-top:15px}.rebuilt-country-grid{grid-template-columns:1fr;gap:12px}.rebuilt-country{height:240px;min-height:240px}.rebuilt-country .country-info{left:20px;right:20px;bottom:18px}.rebuilt-process{padding:40px 20px 65px;grid-template-columns:1fr;gap:28px}.rebuilt-steps{grid-template-columns:repeat(2,1fr);gap:24px 14px}.rebuilt-steps .step p{font-size:10px}.rebuilt-advantages{margin:0 12px 55px;padding:25px 18px;gap:14px 8px;grid-template-columns:repeat(2,1fr)}.rebuilt-advantages .advantage-item{padding-left:11px;min-height:90px}.rebuilt-advantages .advantage-item:nth-child(2n){border-left:0}.rebuilt-request{margin:0 12px 55px;grid-template-columns:1fr}.rebuilt-request .request-copy{padding:28px 20px 18px}.rebuilt-request .request-visual{min-height:170px;margin-top:22px}.rebuilt-request .lead-form{margin:0 12px 12px;padding:19px}.rebuilt-request .form-row{grid-template-columns:1fr}}
+
+
+/* FINAL VISUAL FIX — graphite public landing page */
+.public-home{background:#292b2d;color:#f1efe9}
+.public-home .section{color:#f1efe9}
+.public-home .directions-section,
+.public-home .process-section{background:#292b2d}
+.public-home .rebuilt-heading>p,
+.public-home .process-intro>p{color:#c3c4bf}
+.public-home .section h2,
+.public-home .process-intro h2{color:#f1efe9}
+.public-home .step h3{color:#f1efe9}
+.public-home .step p{color:#c3c4bf}
+.public-home .process-section{border-top-color:#ffffff20}
+.public-home .topbar{background:rgba(41,43,45,.96);border-bottom-color:#ffffff20;color:#fff}
+.public-home .topbar nav a{color:#e0e1dc}
+.public-home .topbar nav a:hover{color:#d5c19a}
+.public-home .topbar .brand{color:#fff}
+.public-home .rebuilt-country{background-color:#1d211f}
+.public-home .rebuilt-country:before{background:linear-gradient(0deg,rgba(10,15,13,.88),rgba(10,15,13,.10) 68%),linear-gradient(90deg,rgba(10,15,13,.12),transparent 65%)}
+.public-home .japan-photo{background-image:url('https://car-tours.ch/hs-fs/hubfs/Reisen/dxfasi493/dxfasi493-asien-tokio.webp?length=1200&name=dxfasi493-asien-tokio.webp')}
+.public-home .china-photo{background-image:url('https://cdn.prod.rexby.com/image/55aa6a27d1fa42bd8d54c2f34a2834cf')}
+.public-home .korea-photo{background-image:url('https://i.natgeofe.com/n/0f550dab-11fc-460e-a39b-030b6e5cbf06/practicalguide_4x3.jpg?w=1400&h=1050&fit=crop')}
+.public-home .rebuilt-country{background-position:center;background-repeat:no-repeat;background-size:cover}
+.public-home .rebuilt-request{background:#343638;border:1px solid #ffffff1c;color:#f1efe9}
+.public-home .rebuilt-request .request-copy h2{color:#f1efe9}
+.public-home .rebuilt-request .request-copy>p{color:#c6c7c1}
+.public-home .rebuilt-request .request-note{color:#d8c29d}
+.public-home .rebuilt-request .request-visual{background-image:linear-gradient(0deg,rgba(13,20,18,.82),rgba(13,20,18,.10)),url('https://cdn.getyourguide.com/img/location/5a1d2f0b75786.jpeg/99.jpg');background-position:center 52%;background-size:cover}
+.public-home .rebuilt-request .lead-form{background:#252729;border:1px solid #ffffff20;color:#f1efe9}
+.public-home .rebuilt-request .form-title{color:#f1efe9}
+.public-home .rebuilt-request .lead-form label{color:#dedfd9}
+.public-home .rebuilt-request .lead-form input,
+.public-home .rebuilt-request .lead-form select,
+.public-home .rebuilt-request .lead-form textarea{background:#343638;border-color:#55585a;color:#f1efe9}
+.public-home .rebuilt-request .lead-form input::placeholder,
+.public-home .rebuilt-request .lead-form textarea::placeholder{color:#a7aaa5}
+.public-home .rebuilt-request .promo-label small,
+.public-home .rebuilt-request .privacy-hint{color:#aeb0aa}
+.public-home footer{background:linear-gradient(0deg,rgba(25,28,29,.94),rgba(25,28,29,.94)),url('https://cdn.getyourguide.com/img/location/5a1d2f0b75786.jpeg/99.jpg') center 48%/cover;color:#fff;border-top:1px solid #ffffff20}
+.public-home footer>p{color:#d0d0ca}
+.public-home footer>small{color:#aaa}
+@media(max-width:700px){
+ .public-home .rebuilt-country{background-position:center 42%}
+ .public-home .rebuilt-request .request-visual{background-position:center}
+ .public-home footer{background-position:center}
+}
+
+/* Header/footer are siblings of the public main element */
+.topbar{background:rgba(41,43,45,.96)!important;color:#fff;border-bottom-color:#ffffff20}
+.topbar nav a{color:#e0e1dc}.topbar nav a:hover{color:#d5c19a}
+footer{background:linear-gradient(0deg,rgba(25,28,29,.94),rgba(25,28,29,.94)),url('https://cdn.getyourguide.com/img/location/5a1d2f0b75786.jpeg/99.jpg') center 48%/cover;color:#fff}
+footer>p{color:#d0d0ca}
