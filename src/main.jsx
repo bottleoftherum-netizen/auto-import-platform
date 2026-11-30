@@ -129,7 +129,7 @@ function App() {
     {view === 'home' && <>
       <main className="public-home">
         <section className="hero hero-rebuilt">
-          <div className="hero-backdrop" aria-hidden="true"></div>
+          <div className="hero-backdrop" role="img" aria-label="Toyota Camry на фоне японского храма, сакуры и горы Фудзи"></div>
           <div className="hero-copy hero-copy-rebuilt">
             <div className="eyebrow"><span/> АВТОМОБИЛИ ИЗ ЯПОНИИ · КИТАЯ · КОРЕИ</div>
             <h1>Автомобили<br/>из Азии.<br/><em>Под заказ. Под ключ.</em></h1>
