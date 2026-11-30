@@ -127,35 +127,36 @@ function App() {
     </header>
 
     {view === 'home' && <>
-      <main>
-        <section className="hero">
-          <div className="hero-copy">
-            <div className="eyebrow"><span/> ЯПОНИЯ · КИТАЙ · КОРЕЯ</div>
-            <h1>АВТОМОБИЛИ<br/>ИЗ АЗИИ.<br/><em>ПОД ЗАКАЗ. ПОД КЛЮЧ.</em></h1>
-            <p className="hero-lead">Подберём, проверим и организуем доставку автомобиля из Японии, Китая или Кореи. С понятным расчётом и сопровождением на каждом этапе.</p>
-            <div className="hero-buttons"><a className="btn btn-primary" href="#request">Подобрать автомобиль <ArrowRight size={18}/></a></div>
-            <div className="hero-points"><span><ShieldCheck size={16}/> Проверка автомобиля</span><span><Gauge size={16}/> Расчёт под ключ</span></div>
+      <main className="public-home">
+        <section className="hero hero-rebuilt">
+          <div className="hero-backdrop" aria-hidden="true"></div>
+          <div className="hero-copy hero-copy-rebuilt">
+            <div className="eyebrow"><span/> АВТОМОБИЛИ ИЗ ЯПОНИИ · КИТАЯ · КОРЕИ</div>
+            <h1>Автомобили<br/>из Азии.<br/><em>Под заказ. Под ключ.</em></h1>
+            <p className="hero-lead">Подберём, проверим и доставим автомобиль с полным сопровождением — от первого расчёта до получения во Владивостоке.</p>
+            <div className="hero-buttons"><a className="btn btn-primary" href="#request">Рассчитать стоимость <ArrowRight size={18}/></a><a className="hero-secondary" href="#directions">Выбрать направление</a></div>
+            <div className="hero-points"><span><ShieldCheck size={16}/> Проверка перед покупкой</span><span><Gauge size={16}/> Полный расчёт заранее</span></div>
           </div>
-          <div className="hero-visual"><div className="hero-glow"/><div className="hero-car"><div className="car-label">AUTO IMPORT <span> / ВОСТОЧНОЕ НАПРАВЛЕНИЕ</span></div><div className="car-silhouette"><CarFront size={205} strokeWidth={0.8}/></div><div className="visual-bottom"><span>ПОДБОР</span><span>ПРОВЕРКА</span><span>ДОСТАВКА</span></div></div></div>
+          <div className="hero-caption"><span>01 — 03</span><b>ВАШ АВТОМОБИЛЬ НАЧИНАЕТСЯ С ПРАВИЛЬНОГО ВЫБОРА</b><i>VLADIVOSTOK · AUTO IMPORT</i></div>
         </section>
 
-        <section id="directions" className="section directions-section">
-          <div className="section-heading compact-heading"><div className="eyebrow">ТРИ НАПРАВЛЕНИЯ</div><h2>Выбери страну<br/><em>для своего автомобиля</em></h2></div>
-          <div className="country-grid">
-            <article className="country-card japan"><div className="country-art"><span className="country-symbol">日</span></div><div className="country-info"><div><h3>Япония</h3><p>Аукционы и проверенные автомобили</p></div><span className="country-arrow"><ArrowRight size={18}/></span></div></article>
-            <article className="country-card china"><div className="country-art"><span className="country-symbol">中</span></div><div className="country-info"><div><h3>Китай</h3><p>Современные модели и электрокары</p></div><span className="country-arrow"><ArrowRight size={18}/></span></div></article>
-            <article className="country-card korea"><div className="country-art"><span className="country-symbol">한</span></div><div className="country-info"><div><h3>Корея</h3><p>Популярные седаны и кроссоверы</p></div><span className="country-arrow"><ArrowRight size={18}/></span></div></article>
+        <section id="directions" className="section directions-section rebuilt-section">
+          <div className="section-heading rebuilt-heading"><div><div className="eyebrow">НАШИ НАПРАВЛЕНИЯ</div><h2>Три страны.<br/><em>Большой выбор.</em></h2></div><p>Работаем с рынками, где можно найти автомобиль под разные задачи и бюджеты. Поможем выбрать оптимальный вариант.</p></div>
+          <div className="country-grid rebuilt-country-grid">
+            <a className="country-card japan rebuilt-country japan-photo" href="#request"><div className="country-info"><div><span className="country-kicker">01 / JAPAN</span><h3>Япония</h3><p>Аукционы, комплектации и проверенная история</p></div><span className="country-arrow"><ArrowRight size={18}/></span></div></a>
+            <a className="country-card china rebuilt-country china-photo" href="#request"><div className="country-info"><div><span className="country-kicker">02 / CHINA</span><h3>Китай</h3><p>Современные модели, гибриды и электрокары</p></div><span className="country-arrow"><ArrowRight size={18}/></span></div></a>
+            <a className="country-card korea rebuilt-country korea-photo" href="#request"><div className="country-info"><div><span className="country-kicker">03 / KOREA</span><h3>Корея</h3><p>Востребованные седаны и кроссоверы</p></div><span className="country-arrow"><ArrowRight size={18}/></span></div></a>
           </div>
         </section>
 
-        <section id="steps" className="section process-section">
-          <div className="process-intro"><div className="eyebrow">ПОНЯТНЫЙ ПРОЦЕСС</div><h2>Как мы<br/><em>работаем</em></h2><p>От первого обращения до получения автомобиля во Владивостоке.</p><a className="btn btn-burgundy" href="#request">Оставить заявку <ArrowRight size={17}/></a></div>
-          <div className="process-grid">{[['01','Заявка','Рассказываешь, какой автомобиль ищешь.'],['02','Подбор','Находим варианты под твои пожелания.'],['03','Расчёт','Согласовываем полную стоимость.'],['04','Доставка','Организуем привоз во Владивосток.']].map(x=><div className="step" key={x[0]}><b>{x[0]}</b><h3>{x[1]}</h3><p>{x[2]}</p></div>)}</div>
+        <section id="steps" className="section process-section rebuilt-process">
+          <div className="process-intro"><div className="eyebrow">ПРОСТО И ПРОЗРАЧНО</div><h2>От запроса<br/><em>до ключей.</em></h2><p>Ты понимаешь, что происходит с автомобилем, сколько это стоит и на каком этапе находится заказ.</p><a className="btn btn-burgundy" href="#request">Обсудить мой запрос <ArrowRight size={17}/></a></div>
+          <div className="process-grid rebuilt-steps">{[['01','Заявка','Рассказываешь, какой автомобиль нужен и на какой бюджет ориентируемся.'],['02','Подбор','Ищем варианты и проверяем историю, состояние и документы.'],['03','Расчёт','Согласовываем стоимость автомобиля и всех расходов до Владивостока.'],['04','Доставка','Сопровождаем покупку, логистику и получение автомобиля.']].map(x=><div className="step" key={x[0]}><b>{x[0]}</b><h3>{x[1]}</h3><p>{x[2]}</p></div>)}</div>
         </section>
 
-        <section id="advantages" className="advantages-section"><div className="advantages-title"><span>ПОЧЕМУ МЫ</span><h2>Надёжно<br/>на каждом этапе</h2></div><div className="advantage-item"><ShieldCheck/><strong>Проверка</strong><small>До принятия решения</small></div><div className="advantage-item"><Wallet/><strong>Прозрачный расчёт</strong><small>Понятная стоимость</small></div><div className="advantage-item"><Users/><strong>Личное сопровождение</strong><small>Менеджер на связи</small></div><div className="advantage-item"><CarFront/><strong>Доставка под ключ</strong><small>До Владивостока</small></div></section>
+        <section id="advantages" className="advantages-section rebuilt-advantages"><div className="advantages-title"><span>ПОЧЕМУ AUTO IMPORT</span><h2>Спокойствие<br/>на каждом этапе</h2></div><div className="advantage-item"><ShieldCheck/><strong>Проверяем до покупки</strong><small>История, состояние и документы</small></div><div className="advantage-item"><Wallet/><strong>Считаем прозрачно</strong><small>Без неожиданных расходов</small></div><div className="advantage-item"><Users/><strong>Сопровождаем лично</strong><small>Менеджер на связи</small></div><div className="advantage-item"><CarFront/><strong>Доставляем под ключ</strong><small>До Владивостока</small></div></section>
 
-        <section id="request" className="request-section"><div className="request-copy"><div className="eyebrow">НАЧНЁМ С КОНСУЛЬТАЦИИ</div><h2>Какой автомобиль<br/><em>ищем для тебя?</em></h2><p>Оставь контакты и расскажи о своих пожеланиях. Менеджер свяжется с тобой и поможет разобраться с вариантами.</p><div className="request-note"><Sparkles size={18}/> Консультация и предварительное обсуждение — бесплатно.</div></div>
+        <section id="request" className="request-section rebuilt-request"><div className="request-copy"><div className="eyebrow">СДЕЛАЕМ ПЕРВЫЙ ШАГ</div><h2>Найдём автомобиль,<br/><em>который тебе подходит.</em></h2><p>Оставь контакты и расскажи, что ищешь. Мы уточним детали, подскажем по рынкам и подготовим предварительный расчёт.</p><div className="request-note"><Sparkles size={18}/> Первичная консультация — бесплатно.</div><div className="request-visual"><span>VLADIVOSTOK</span><b>Твой автомобиль<br/>уже ближе.</b></div></div>
           <form className="lead-form" onSubmit={submitLead}>
             <div className="form-title">Заявка на подбор <span>01 / 01</span></div>
             <label>Как к тебе обращаться<input required minLength="2" placeholder="Имя" value={leadForm.name} onChange={e=>setLeadForm({...leadForm,name:e.target.value})}/></label>
