@@ -19,10 +19,10 @@ const WA = (import.meta.env.VITE_WHATSAPP_PHONE || '').replace(/\D/g, '');
 const money = n => new Intl.NumberFormat('ru-RU').format(Number(n || 0)) + ' ₽';
 const date = s => s ? new Date(s).toLocaleDateString('ru-RU') : '—';
 
-const logoUrl = import.meta.env.BASE_URL + 'auto-import.webp';
+const logoUrl = import.meta.env.BASE_URL + 'auto-import.svg';
 const favicon = document.querySelector('link[rel~="icon"]') || document.createElement('link');
 favicon.rel = 'icon';
-favicon.type = 'image/webp';
+favicon.type = 'image/svg+xml';
 favicon.href = logoUrl;
 document.head.appendChild(favicon);
 
@@ -172,7 +172,7 @@ function App() {
           <div className="process-grid rebuilt-steps">{[['01','Консультация','Обсуждаем модель, бюджет и страну покупки.'],['02','Договор','Фиксируем условия работы и размер комиссии.'],['03','Поиск и покупка','Проверяем автомобиль и согласуем с тобой покупку.'],['04','Во Владивосток','Организуем перевозку и сообщаем, когда машина прибудет.'],['05','Получение','Выдаём автомобиль во Владивостоке или отправляем в твой регион.']].map(x=><div className="step" key={x[0]}><b>{x[0]}</b><h3>{x[1]}</h3><p>{x[2]}</p></div>)}</div>
         </section>
 
-        <section id="advantages" className="advantages-section rebuilt-advantages"><div className="advantages-title"><span>ПОЧЕМУ AUTO IMPORT</span><h2>Спокойствие<br/>на каждом этапе</h2></div><div className="advantage-item"><ShieldCheck/><strong>Проверяем до покупки</strong><small>История, состояние и документы</small></div><div className="advantage-item"><Wallet/><strong>Считаем прозрачно</strong><small>Без неожиданных расходов</small></div><div className="advantage-item"><Users/><strong>Сопровождаем лично</strong><small>Менеджер на связи</small></div><div className="advantage-item"><CarFront/><strong>Доставляем под ключ</strong><small>До Владивостока</small></div></section>
+        <section id="advantages" className="advantages-section rebuilt-advantages"><div className="advantages-title"><span>ПОЧЕМУ AUTO IMPORT</span><h2>Спокойствие<br/>на каждом этапе</h2></div><div className="advantage-item"><ShieldCheck/><strong>Проверяем до покупки</strong><small>История, состояние и документы</small></div><div className="advantage-item"><Wallet/><strong>Считаем прозрачно</strong><small>Без неожиданных расходов</small></div><div className="advantage-item"><Users/><strong>Сопровождаем лично</strong><small>Менеджер на связи</small></div><div className="advantage-item"><CarFront/><strong>Доставляем под ключ</strong><small>До твоего города</small></div></section>
 
         <section id="reviews" className="section stories">
           <h2>Отзывы клиентов</h2>

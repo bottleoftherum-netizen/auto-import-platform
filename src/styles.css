@@ -92,3 +92,5 @@ footer>p{color:#d0d0ca}
 .topbar nav a{font-size:13px}
 .footer-contact p{margin:0 0 5px}
 @media(max-width:900px){.topbar{display:flex;flex-wrap:wrap;height:auto;gap:8px;justify-content:space-between}.topbar nav{display:flex;order:3;flex:0 0 100%;gap:16px;overflow-x:auto;padding:5px 0}.topbar nav a{white-space:nowrap}}
+
+.topbar .camry-mark,footer .camry-mark{width:44px;height:44px;object-fit:contain;flex:none}
