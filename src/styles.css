@@ -87,12 +87,12 @@ footer>p{color:#d0d0ca}
 .public-home .process-intro>p,.public-home .rebuilt-heading>p,.public-home .request-copy>p,.public-home .lead-form label{font-size:16px;line-height:1.5}
 .public-home .advantage-item strong,.public-home .lead-form .btn{font-size:15px}
 .public-home .rebuilt-steps{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
-.stories{scroll-margin-top:100px}.stories p{font-size:16px;line-height:1.6}.stories img{max-width:100%;height:auto}.stories .review-link{color:#f5f1e8;border-color:#aaa}
+.stories{scroll-margin-top:100px}.stories p{font-size:16px;line-height:1.6}.stories img{max-width:100%;height:auto}
 @media(max-width:700px){.topbar{height:auto;min-height:64px}.topbar>div:first-child{max-width:calc(100% - 65px)}.camry-mark{width:48px;height:32px}.topbar a[href^="tel:"]{font-size:14px}}
 .topbar nav a{font-size:13px}
 .footer-contact p{margin:0 0 5px}
 @media(max-width:900px){.topbar{display:flex;flex-wrap:wrap;height:auto;gap:8px;justify-content:space-between}.topbar nav{display:flex;order:3;flex:0 0 100%;gap:16px;overflow-x:auto;padding:5px 0}.topbar nav a{white-space:nowrap}}
 
-.topbar .camry-mark,footer .camry-mark{width:44px;height:44px;object-fit:contain;flex:none}.public-home {
-  display: flow-root;
-}
+.topbar .camry-mark,footer .camry-mark{width:44px;height:44px;object-fit:contain;flex:none}
+
+.public-home{display:flow-root}

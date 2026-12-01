@@ -130,7 +130,7 @@ function App() {
       <a className="brand" href="#" onClick={e=>{e.preventDefault();setView('home')}}><img className="camry-mark" src={logoUrl} alt=""/><span>{BRAND}<small>АВТОМОБИЛИ ПОД ЗАКАЗ</small></span></a>
       <a style={{color:"#F5F1E8",fontWeight:600,whiteSpace:"nowrap"}} href={`tel:${PHONE.replace(/[^+\d]/g, '')}`}>{PHONE}</a>
       </div>
-      <nav><a href="#directions">Направления</a><a href="#steps">Как работаем</a><a href="#advantages">Преимущества</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+      <nav><a href="#directions">Направления</a><a href="#steps">Как работаем</a><a href="#advantages">Преимущества</a><a href="#contacts">Контакты</a></nav>
       <div className="top-actions">
         {session ? <button className="btn btn-outline small" onClick={()=>setView('crm')}>CRM</button> : <button className="icon-btn" title="Вход для сотрудников" onClick={()=>setView('login')}><LogIn size={19}/></button>}
       </div>
@@ -173,15 +173,6 @@ function App() {
         </section>
 
         <section id="advantages" className="advantages-section rebuilt-advantages"><div className="advantages-title"><span>ПОЧЕМУ AUTO IMPORT</span><h2>Спокойствие<br/>на каждом этапе</h2></div><div className="advantage-item"><ShieldCheck/><strong>Проверяем до покупки</strong><small>История, состояние и документы</small></div><div className="advantage-item"><Wallet/><strong>Считаем прозрачно</strong><small>Без неожиданных расходов</small></div><div className="advantage-item"><Users/><strong>Сопровождаем лично</strong><small>Менеджер на связи</small></div><div className="advantage-item"><CarFront/><strong>Доставляем под ключ</strong><small>До твоего города</small></div></section>
-
-        <section id="reviews" className="section stories">
-          <h2>Отзывы клиентов</h2>
-          {content.reviews.map(review => <blockquote key={review.author + review.car}>
-            <p>{review.text}</p><cite>{[review.author, review.city, review.car].filter(Boolean).join(' · ')}</cite>
-          </blockquote>)}
-          <p>Получили автомобиль через Auto Import? Расскажите, как прошли подбор и доставка.</p>
-          <a className="btn btn-outline review-link" href={'sms:' + PHONE.replace(/[^+\d]/g, '')}>Отправить отзыв по SMS</a>
-        </section>
 
         <section id="request" className="request-section rebuilt-request"><div className="request-copy"><div className="eyebrow">СДЕЛАЕМ ПЕРВЫЙ ШАГ</div><h2>Найдём автомобиль,<br/><em>который тебе подходит.</em></h2><p>Оставь контакты и расскажи, что ищешь. Мы уточним детали, подскажем по рынкам и подготовим предварительный расчёт.</p><div className="request-note"><Sparkles size={18}/> Первичная консультация — бесплатно.</div><div className="request-visual"><span>VLADIVOSTOK</span><b>Твой автомобиль<br/>уже ближе.</b></div></div>
           <form className="lead-form" onSubmit={submitLead}>
