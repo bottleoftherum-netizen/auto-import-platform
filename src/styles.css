@@ -80,3 +80,15 @@ footer{padding:36px clamp(24px,8vw,125px);gap:24px}footer .brand-mark{background
 .topbar nav a{color:#e0e1dc}.topbar nav a:hover{color:#d5c19a}
 footer{background:linear-gradient(0deg,rgba(25,28,29,.94),rgba(25,28,29,.94)),url('https://cdn.getyourguide.com/img/location/5a1d2f0b75786.jpeg/99.jpg') center 48%/cover;color:#fff}
 footer>p{color:#d0d0ca}
+
+.camry-mark{width:64px;height:40px;object-fit:cover;border-radius:7px}
+.public-home .section .eyebrow,.public-home .request-copy .eyebrow{color:#f5f1e8;opacity:1;font-size:12px}
+.public-home .step p,.public-home .country-info p,.public-home .advantage-item small{font-size:14px;line-height:1.55}
+.public-home .process-intro>p,.public-home .rebuilt-heading>p,.public-home .request-copy>p,.public-home .lead-form label{font-size:16px;line-height:1.5}
+.public-home .advantage-item strong,.public-home .lead-form .btn{font-size:15px}
+.public-home .rebuilt-steps{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.stories{scroll-margin-top:100px}.stories p{font-size:16px;line-height:1.6}.stories img{max-width:100%;height:auto}.stories .review-link{color:#f5f1e8;border-color:#aaa}
+@media(max-width:700px){.topbar{height:auto;min-height:64px}.topbar>div:first-child{max-width:calc(100% - 65px)}.camry-mark{width:48px;height:32px}.topbar a[href^="tel:"]{font-size:14px}}
+.topbar nav a{font-size:13px}
+.footer-contact p{margin:0 0 5px}
+@media(max-width:900px){.topbar{display:flex;flex-wrap:wrap;height:auto;gap:8px;justify-content:space-between}.topbar nav{display:flex;order:3;flex:0 0 100%;gap:16px;overflow-x:auto;padding:5px 0}.topbar nav a{white-space:nowrap}}

@@ -7,16 +7,24 @@ import {
   Plus, Search, ShieldCheck, Sparkles, Users, Wallet, X
 } from 'lucide-react';
 import './styles.css';
+import content from './customer-stories.json';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim().replace(/\/rest\/v1\/?$/, '');
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null;
 const BRAND = import.meta.env.VITE_BRAND_NAME || 'AUTO IMPORT';
-const PHONE = import.meta.env.VITE_CONTACT_PHONE || '';
+const PHONE = import.meta.env.VITE_CONTACT_PHONE || '+7 (902) 562-15-49';
 const TG = (import.meta.env.VITE_TELEGRAM_USERNAME || '').replace('@', '');
 const WA = (import.meta.env.VITE_WHATSAPP_PHONE || '').replace(/\D/g, '');
 const money = n => new Intl.NumberFormat('ru-RU').format(Number(n || 0)) + ' ₽';
 const date = s => s ? new Date(s).toLocaleDateString('ru-RU') : '—';
+
+const logoUrl = import.meta.env.BASE_URL + 'auto-import.webp';
+const favicon = document.querySelector('link[rel~="icon"]') || document.createElement('link');
+favicon.rel = 'icon';
+favicon.type = 'image/webp';
+favicon.href = logoUrl;
+document.head.appendChild(favicon);
 
 function App() {
   const [session, setSession] = useState(null);
@@ -118,11 +126,13 @@ function App() {
 
   return <div className="app">
     <header className="topbar">
-      <a className="brand" href="#" onClick={e=>{e.preventDefault();setView('home')}}><span className="brand-mark"><CarFront size={22}/></span><span>{BRAND}<small>АВТОМОБИЛИ ПОД ЗАКАЗ</small></span></a>
-      <nav><a href="#directions">Направления</a><a href="#steps">Как работаем</a><a href="#advantages">Преимущества</a><a href="#contacts">Контакты</a></nav>
+      <div style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:"4px 16px"}}>
+      <a className="brand" href="#" onClick={e=>{e.preventDefault();setView('home')}}><img className="camry-mark" src={logoUrl} alt=""/><span>{BRAND}<small>АВТОМОБИЛИ ПОД ЗАКАЗ</small></span></a>
+      <a style={{color:"#F5F1E8",fontWeight:600,whiteSpace:"nowrap"}} href={`tel:${PHONE.replace(/[^+\d]/g, '')}`}>{PHONE}</a>
+      </div>
+      <nav><a href="#directions">Направления</a><a href="#steps">Как работаем</a><a href="#advantages">Преимущества</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
       <div className="top-actions">
         {session ? <button className="btn btn-outline small" onClick={()=>setView('crm')}>CRM</button> : <button className="icon-btn" title="Вход для сотрудников" onClick={()=>setView('login')}><LogIn size={19}/></button>}
-        {PHONE && <a className="phone-link" href={`tel:${PHONE}`}><Phone size={16}/>{PHONE}</a>}
       </div>
     </header>
 
@@ -149,19 +159,36 @@ function App() {
           </div>
         </section>
 
+        {content.deliveries.length > 0 && <section className="section stories">
+          <h2>Уже привезли</h2>
+          {content.deliveries.map(car => <article key={car.title}>
+            <h3>{car.title}</h3>{car.image && <img src={car.image} alt={car.title} loading="lazy"/>}
+            <p>{car.description}</p><a className="btn btn-burgundy" href="#request" onClick={()=>setLeadForm(prev=>({...prev,comment:'Интересует автомобиль, похожий на ' + car.title}))}>Подобрать похожую</a>
+          </article>)}
+        </section>}
+
         <section id="steps" className="section process-section rebuilt-process">
           <div className="process-intro"><div className="eyebrow">ПРОСТО И ПРОЗРАЧНО</div><h2>От запроса<br/><em>до ключей.</em></h2><p>Ты понимаешь, что происходит с автомобилем, сколько это стоит и на каком этапе находится заказ.</p><a className="btn btn-burgundy" href="#request">Обсудить мой запрос <ArrowRight size={17}/></a></div>
-          <div className="process-grid rebuilt-steps">{[['01','Заявка','Рассказываешь, какой автомобиль нужен и на какой бюджет ориентируемся.'],['02','Подбор','Ищем варианты и проверяем историю, состояние и документы.'],['03','Расчёт','Согласовываем стоимость автомобиля и всех расходов до Владивостока.'],['04','Доставка','Сопровождаем покупку, логистику и получение автомобиля.']].map(x=><div className="step" key={x[0]}><b>{x[0]}</b><h3>{x[1]}</h3><p>{x[2]}</p></div>)}</div>
+          <div className="process-grid rebuilt-steps">{[['01','Консультация','Обсуждаем модель, бюджет и страну покупки.'],['02','Договор','Фиксируем условия работы и размер комиссии.'],['03','Поиск и покупка','Проверяем автомобиль и согласуем с тобой покупку.'],['04','Во Владивосток','Организуем перевозку и сообщаем, когда машина прибудет.'],['05','Получение','Выдаём автомобиль во Владивостоке или отправляем в твой регион.']].map(x=><div className="step" key={x[0]}><b>{x[0]}</b><h3>{x[1]}</h3><p>{x[2]}</p></div>)}</div>
         </section>
 
         <section id="advantages" className="advantages-section rebuilt-advantages"><div className="advantages-title"><span>ПОЧЕМУ AUTO IMPORT</span><h2>Спокойствие<br/>на каждом этапе</h2></div><div className="advantage-item"><ShieldCheck/><strong>Проверяем до покупки</strong><small>История, состояние и документы</small></div><div className="advantage-item"><Wallet/><strong>Считаем прозрачно</strong><small>Без неожиданных расходов</small></div><div className="advantage-item"><Users/><strong>Сопровождаем лично</strong><small>Менеджер на связи</small></div><div className="advantage-item"><CarFront/><strong>Доставляем под ключ</strong><small>До Владивостока</small></div></section>
+
+        <section id="reviews" className="section stories">
+          <h2>Отзывы клиентов</h2>
+          {content.reviews.map(review => <blockquote key={review.author + review.car}>
+            <p>{review.text}</p><cite>{[review.author, review.city, review.car].filter(Boolean).join(' · ')}</cite>
+          </blockquote>)}
+          <p>Получили автомобиль через Auto Import? Расскажите, как прошли подбор и доставка.</p>
+          <a className="btn btn-outline review-link" href={'sms:' + PHONE.replace(/[^+\d]/g, '')}>Отправить отзыв по SMS</a>
+        </section>
 
         <section id="request" className="request-section rebuilt-request"><div className="request-copy"><div className="eyebrow">СДЕЛАЕМ ПЕРВЫЙ ШАГ</div><h2>Найдём автомобиль,<br/><em>который тебе подходит.</em></h2><p>Оставь контакты и расскажи, что ищешь. Мы уточним детали, подскажем по рынкам и подготовим предварительный расчёт.</p><div className="request-note"><Sparkles size={18}/> Первичная консультация — бесплатно.</div><div className="request-visual"><span>VLADIVOSTOK</span><b>Твой автомобиль<br/>уже ближе.</b></div></div>
           <form className="lead-form" onSubmit={submitLead}>
             <div className="form-title">Заявка на подбор <span>01 / 01</span></div>
             <label>Как к тебе обращаться<input required minLength="2" placeholder="Имя" value={leadForm.name} onChange={e=>setLeadForm({...leadForm,name:e.target.value})}/></label>
             <label>Номер телефона<input required type="tel" minLength="6" placeholder="+7 900 000-00-00" value={leadForm.phone} onChange={e=>setLeadForm({...leadForm,phone:e.target.value})}/></label>
-            <div className="form-row"><label>Удобный мессенджер<select value={leadForm.messenger} onChange={e=>setLeadForm({...leadForm,messenger:e.target.value})}><option>Telegram</option><option>WhatsApp</option><option>Звонок</option></select></label><label>Страна<select value={leadForm.country} onChange={e=>setLeadForm({...leadForm,country:e.target.value})}><option>Пока не определился</option><option>Китай</option><option>Япония</option><option>Корея</option></select></label></div>
+            <div className="form-row"><label>Удобный мессенджер<select value={leadForm.messenger} onChange={e=>setLeadForm({...leadForm,messenger:e.target.value})}><option>Telegram</option><option>WhatsApp</option><option>MAX</option><option>Звонок</option></select></label><label>Страна<select value={leadForm.country} onChange={e=>setLeadForm({...leadForm,country:e.target.value})}><option>Пока не определился</option><option>Китай</option><option>Япония</option><option>Корея</option></select></label></div>
             <label>Бюджет, ₽<input placeholder="Например, 1 500 000" value={leadForm.budget} onChange={e=>setLeadForm({...leadForm,budget:e.target.value})}/></label>
             <label>Пожелания<textarea rows="3" placeholder="Марка, модель, год, привод и другие пожелания" value={leadForm.comment} onChange={e=>setLeadForm({...leadForm,comment:e.target.value})}/></label>
             <label className="promo-label">Промокод автошколы<input placeholder="Например, SERGEY" value={promo} onChange={e=>setPromo(e.target.value.toUpperCase())}/><small>Если у тебя есть промокод сотрудника — укажи его здесь.</small></label>
@@ -172,7 +199,7 @@ function App() {
           </form>
         </section>
       </main>
-      <footer id="contacts"><div className="brand"><span className="brand-mark"><CarFront size={22}/></span><span>{BRAND}<small>АВТОМОБИЛИ ПОД ЗАКАЗ</small></span></div><p>Китай · Япония · Корея</p><div className="footer-links">{PHONE && <a href={`tel:${PHONE}`}><Phone size={16}/> {PHONE}</a>}{TG && <a href={tgLink(TG)} target="_blank"><MessageCircle size={16}/> Telegram</a>}{WA && <a href={`https://wa.me/${WA}`} target="_blank"><MessageCircle size={16}/> WhatsApp</a>}</div><small>© {new Date().getFullYear()} {BRAND}. Информация на сайте не является публичной офертой.</small></footer>
+      <footer id="contacts"><div className="brand"><img className="camry-mark" src={logoUrl} alt=""/><span>{BRAND}<small>АВТОМОБИЛИ ПОД ЗАКАЗ</small></span></div><div className="footer-contact"><p>Китай · Япония · Корея</p><p>Ринчин · Владивосток</p><a style={{color:"#F5F1E8",fontWeight:600,whiteSpace:"nowrap"}} href={`tel:${PHONE.replace(/[^+\d]/g, '')}`}>{PHONE}</a></div><div className="footer-links">{TG && <a href={tgLink(TG)} target="_blank"><MessageCircle size={16}/> Telegram</a>}{WA && <a href={`https://wa.me/${WA}`} target="_blank"><MessageCircle size={16}/> WhatsApp</a>}</div><small>© {new Date().getFullYear()} {BRAND}. Информация на сайте не является публичной офертой.</small></footer>
     </>}
 
     {view === 'login' && <main className="auth-wrap"><form className="auth-card" onSubmit={signIn}><div className="eyebrow">ЗАКРЫТЫЙ ДОСТУП</div><h2>Вход в <em>CRM</em></h2><p>Для администратора и сотрудников автошколы.</p><label>Email<input type="email" required value={login.email} onChange={e=>setLogin({...login,email:e.target.value})}/></label><label>Пароль<input type="password" required value={login.password} onChange={e=>setLogin({...login,password:e.target.value})}/></label><button className="btn btn-primary submit" disabled={loading}>{loading?'Входим…':'Войти'} <ArrowRight size={18}/></button>{notice&&<div className="notice">{notice}</div>}<button type="button" className="text-button" onClick={()=>setView('home')}>← Вернуться на сайт</button></form></main>}
